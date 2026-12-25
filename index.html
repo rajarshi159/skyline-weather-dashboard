@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline • Weather dashboard</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="logo.svg">
+<script defer src="weather.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="logo.svg" width="42" alt="">Skyline</a>
+<form id="search" role="search"><span data-icon="search"></span><input id="query" aria-label="Search city" placeholder="Search for a city" autocomplete="off" maxlength="90" type="search" required><div id="results" hidden></div></form>
+<button id="locate" title="Use my location" aria-label="Use my location" data-icon="target"></button>
+<div class="units"><button id="metric" aria-pressed="true">°C</button><button id="imperial" aria-pressed="false">°F</button></div>
+</header>
+<div id="status" role="status">Getting the latest weather…</div>
+<main hidden>
+<section class="hero">
+<div class="city"><span data-icon="pin"></span><h1 id="place"></h1></div>
+<div id="local"></div>
+<div class="reading"><strong id="temp"></strong><div><div id="condition"></div><div id="feels"></div></div></div>
+<div id="range"></div>
+<button id="refresh" title="Refresh weather" aria-label="Refresh weather"><span data-icon="refresh"></span><span id="updated"></span></button>
+</section>
+<div class="layout">
+<section class="panel hours"><div class="heading"><h2><span data-icon="clock"></span>Hourly forecast</h2><div class="controls"><button id="prev" aria-label="Previous hours" data-icon="left"></button><button id="next" aria-label="Next hours" data-icon="right"></button></div></div><div id="hours"></div></section>
+<section class="panel week"><h2><span data-icon="calendar"></span>7-day forecast</h2><div id="days"></div></section>
+<section class="details"><h2>Today's highlights</h2><div id="metrics"></div></section>
+</div>
+</main>
+<footer>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a> · Locations by <a href="https://www.geonames.org/">GeoNames</a></footer>
+</body></html>
